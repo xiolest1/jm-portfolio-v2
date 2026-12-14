@@ -2,13 +2,13 @@ export const hireFlux = {
   id: 'project-hireflux',
   title: 'HireFlux',
   type: 'Personal project',
-  status: 'Personal project',
+  status: 'Deployed on AWS',
   summary:
     'A job-search workspace for candidates to organize applications, plan follow-ups, prepare for interviews, and see what needs attention next.',
   image: '/projects/hireflux-home-light.png',
   imageAlt:
     'Light-mode HireFlux Action Center in a fictional demo, with recorded commitments separated from a stage-age suggestion.',
-  stack: ['React', 'TypeScript', 'Vite', 'FastAPI', 'DynamoDB Local'],
+  stack: ['React', 'TypeScript', 'FastAPI', 'DynamoDB', 'AWS CDK'],
   signals: [
     'Server-derived actions with explicit uncertainty',
     'Owner-scoped data access',
@@ -16,6 +16,7 @@ export const hireFlux = {
     'Validation and automated tests',
   ],
   repository: 'https://github.com/xiolest1/HireFlux',
+  demo: 'https://main.d2hpzyxyrru919.amplifyapp.com',
   caseStudy: '/hireflux',
 }
 

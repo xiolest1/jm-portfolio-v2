@@ -78,12 +78,20 @@ export function HireFluxCaseStudy() {
           <h1 id="overview-heading">HireFlux<span className={styles.heroPeriod}>.</span></h1>
           <p className={styles.heroThesis}>From recorded state<br /><span>to the next step.</span></p>
           <p className={styles.heroSummary}>A full-stack job-search workspace. Applications, interviews, and follow-ups become actionable context—with rules, ownership, and uncertainty kept explicit.</p>
-          <div className={styles.heroActions}><a href="#investigation">Explore the story <span aria-hidden="true">↓</span></a><SourceLink href={hireFlux.repository}>Repository</SourceLink></div>
-          <p className={styles.heroStatus}><span className={styles.statusDot} aria-hidden="true" /> Implemented locally <span className={styles.demoStatus}>Isolated 24-hour demo</span><br /><span>AWS runtime not deployed</span></p>
+          <div className={styles.heroActions}>
+            <a href={hireFlux.demo}>Try the live Demo <span aria-hidden="true">↗</span></a>
+            <a href="#product">View the walkthrough</a>
+            <SourceLink href={hireFlux.repository}>Repository</SourceLink>
+          </div>
+          <p className={styles.heroStatus}>
+            <span className={styles.statusDot} aria-hidden="true" /> Deployed on AWS
+            <span className={styles.demoStatus}>Isolated 24-hour Demo</span><br />
+            <span>Demo entry depends on available capacity. Public registration is closed.</span>
+          </p>
         </div>
         <HeroProduct />
       </div>
-      <dl className={styles.projectStrip}><div><dt>Owned end to end</dt><dd>Product · frontend · backend · data · tests</dd></div><div><dt>Implemented stack</dt><dd>React / TypeScript · FastAPI · DynamoDB Local</dd></div><div><dt>The engineering question</dt><dd>What can this data honestly tell someone to do?</dd></div></dl>
+      <dl className={styles.projectStrip}><div><dt>Owned end to end</dt><dd>Product · frontend · backend · data · deployment</dd></div><div><dt>Implemented stack</dt><dd>React / TypeScript · FastAPI · DynamoDB · AWS CDK</dd></div><div><dt>The engineering question</dt><dd>What can this data honestly tell someone to do?</dd></div></dl>
     </section>
 
     <nav className={styles.chapterNav} aria-label="Case study chapters"><div>{chapters.map((chapter, i) => <a key={chapter.id} href={`#${chapter.id}`} aria-current={activeChapter === chapter.id ? 'location' : undefined}><span aria-hidden="true">0{i + 1}</span>{chapter.label}</a>)}</div><p key={activeChapter}>{activeQuestion}</p></nav>
@@ -131,7 +139,26 @@ export function HireFluxCaseStudy() {
       </div>
       <aside className={styles.qualification} aria-label="Dated executed verification"><div><span className={styles.smallLabel}>Executed / Oct 7, 2026 UTC / 0ef61b7</span><strong><span aria-hidden="true">✓</span> Five quality jobs passed.</strong><p>Checks, builds, artifact probes, and infrastructure synthesis. CI qualification is not deployment.</p></div><SourceLink href={evidence.run}>Inspect run #74</SourceLink></aside>
 
-      <section className={styles.reflection} id="limits" aria-labelledby="limits-heading"><div data-scene><p className={styles.eyebrow}>The reflection</p><h2 id="limits-heading">Clarity is a<br /><span>system property.</span></h2><p>Consolidating four surfaces did not finish the work. Correct meaning and readable composition solved different parts of the same problem. Both needed rules that held beyond the screen.</p><p>Candidate outcomes have not been measured. The case study demonstrates implemented behavior and documented decisions—not a validated improvement in someone’s job search.</p></div><aside id="future" aria-labelledby="future-heading"><span className={styles.plannedLabel}>AWS direction / status reviewed Oct 8, 2026</span><h3 id="future-heading">Designed for AWS.<br />Deployment still gated.</h3><p>The local product and its October 7 source qualification remain the implemented baseline. An October 8 read-only assessment advanced the shared-account deployment plan without changing the runtime or provisioning resources.</p><dl className={styles.readinessLedger}><div><dt>Committed · Oct 7</dt><dd>Five quality jobs passed for the qualified source and infrastructure definition.</dd></div><div><dt>Assessed locally · Oct 8</dt><dd>Service metadata and narrower permission proposals were reviewed. Drafts and simulations do not establish deployment access.</dd></div><div><dt>Still open</dt><dd>Billing review, Lambda headroom, and deployment permissions/bootstrap need resolution and renewed qualification.</dd></div></dl><p>No AWS stack or Amplify hosting is deployed. <strong>Next:</strong> resolve the open gates, verify staging under supervision, then study candidate outcomes.</p><SourceLink href={evidence.readiness}>Inspect committed Oct 7 preflight</SourceLink></aside></section>
+      <section className={styles.reflection} id="limits" aria-labelledby="limits-heading">
+        <div data-scene>
+          <p className={styles.eyebrow}>The reflection</p>
+          <h2 id="limits-heading">From product rules<br /><span>to production evidence.</span></h2>
+          <p>Home makes saved commitments visible. The same care applies to a release. A real browser opened a fictional workspace, navigated through its records and Analytics, then refreshed into the same workspace without using another reservation.</p>
+          <p>The smoke establishes that the hosted workflow worked on December 14, 2026. Candidate outcomes remain unmeasured.</p>
+        </div>
+        <aside id="future" aria-labelledby="future-heading">
+          <span className={styles.plannedLabel}>Production verification · Dec 14, 2026</span>
+          <h3 id="future-heading">A bounded public Demo on AWS</h3>
+          <dl className={styles.readinessLedger}>
+            <div><dt>Runtime</dt><dd>Amplify serves React. API Gateway invokes FastAPI on Lambda, with owner-scoped DynamoDB storage and Cognito for existing Personal Accounts.</dd></div>
+            <div><dt>Release</dt><dd>Protected GitHub checks and separate CDK environments support deliberate publication.</dd></div>
+            <div><dt>Operations</dt><dd>Finite admission, CloudWatch alarms and SNS email support a supervised opening and manual renewal.</dd></div>
+          </dl>
+          <SourceLink href={`${hireFlux.repository}/blob/main/ARCHITECTURE.md#deployed-topology`}>Deployed architecture diagram</SourceLink>
+          {' · '}
+          <SourceLink href={`${hireFlux.repository}/blob/main/docs/portfolio/case-study.md`}>Full engineering case study</SourceLink>
+        </aside>
+      </section>
       <HireFluxNotebook />
       <footer className={styles.closing} data-scene><span className={styles.eyebrow}>The work is open for inspection</span><h2>Let’s talk<br /><span>engineering.</span></h2><div><a href={`mailto:${site.email}`}>Talk about HireFlux <span aria-hidden="true">↗</span></a><SourceLink href={hireFlux.repository}>Explore the code</SourceLink><a href="/#work">Back to selected work</a></div></footer>
     </section>
