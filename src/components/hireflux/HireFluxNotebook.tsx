@@ -1,4 +1,5 @@
 import { demoCommit, qualificationCommit, evidence } from '../../content/hirefluxCaseStudy'
+import { captureRevision, presentationEvidence } from '../../content/hirefluxPresentation'
 import { SourceLink } from './HireFluxVisuals'
 import styles from './HireFluxCaseStudy.module.css'
 
@@ -10,11 +11,11 @@ export function HireFluxNotebook() {
       aria-labelledby="sources-heading"
     >
       <div className={styles.journalHeading}>
-        <h3 id="sources-heading">The engineering notebook</h3>
+        <h2 id="sources-heading">The engineering notebook</h2>
         <p>Primary story above. Contracts, alternatives, and proof below.</p>
       </div>
       <p className={styles.provenance}>
-        Product captures: Sep 29, 2026. Product/source references:{' '}
+        Historical product references and September captures:{' '}
         <code>{demoCommit.slice(0, 7)}</code>. Public source qualification:{' '}
         <code>{qualificationCommit.slice(0, 7)}</code> on Oct 7. The Oct 8 readiness
         assessment is local, uncommitted documentation. No candidate user study or
@@ -32,7 +33,7 @@ export function HireFluxNotebook() {
       <details className={styles.disclosure} id="evidence-problem">
         <summary>Problem / the audit and design alternatives</summary>
         <div className={styles.depthContent}>
-          <h4>Why the first redesign needed another pass</h4>
+          <h3>Why the first redesign needed another pass</h3>
           <p>
             Briefing hid peers behind expansion; Triage resembled another inbox; an
             Editorial command center risked inventing a winner. The selected hybrid
@@ -57,7 +58,13 @@ export function HireFluxNotebook() {
       <details className={styles.disclosure} id="evidence-product">
         <summary>Product / action meaning and the evidence ceiling</summary>
         <div className={styles.depthContent}>
-          <h4>The evidence ceiling</h4>
+          <h3>Fixture-backed product captures</h3>
+          <p>The walkthrough shows the unmodified frontend at <code>{captureRevision.slice(0, 8)}</code>, captured December 16, 2026 with fictional responses and a September 29 fixture clock. These captures show rendered UI from one workspace. They do not establish backend execution or candidate outcomes.</p>
+          <div className={styles.sourceLinks}>
+            <SourceLink href={presentationEvidence.home}>Pinned Home contract</SourceLink>
+            <SourceLink href={presentationEvidence.decisions}>Decision model tests</SourceLink>
+          </div>
+          <h3>The evidence ceiling</h3>
           <p>
             Follow-ups and interviews keep saved dates; undated work stays undated.
             Employer ownership identifies whose move it is, but a saved candidate
@@ -83,13 +90,13 @@ export function HireFluxNotebook() {
       <details className={styles.disclosure} id="evidence-system">
         <summary>Architecture, ownership, and consistency boundaries</summary>
         <div className={styles.depthContent}>
-          <h4>Identity before access</h4>
+          <h3>Identity before access</h3>
           <p>
             A signed demo token determines owner scope; request bodies do not choose
             it. Owner-qualified keys prevent guessed IDs from addressing another
             workspace. Foreign and missing resources return 404.
           </p>
-          <h4>Product questions determine access patterns</h4>
+          <h3>Product questions determine access patterns</h3>
           <p>
             Normal requests use GetItem and Query rather than Scan. Sparse indexes
             support recent records, status views, and scheduled work. Canonical
@@ -102,7 +109,8 @@ export function HireFluxNotebook() {
           </p>
           <div className={styles.sourceLinks}>
             <SourceLink href={evidence.architecture}>September architecture</SourceLink>
-            <SourceLink href={evidence.accessPatterns}>Access patterns</SourceLink>
+            <SourceLink href={presentationEvidence.persistence}>Pinned access patterns</SourceLink>
+            <SourceLink href={evidence.accessPatterns}>Historical access patterns</SourceLink>
             <SourceLink href={evidence.repositories}>Persistence adapter</SourceLink>
             <SourceLink href={evidence.identity}>Identity verifier</SourceLink>
             <SourceLink href={evidence.currentArchitecture}>Current architecture</SourceLink>
@@ -115,7 +123,7 @@ export function HireFluxNotebook() {
         <div className={styles.depthContent}>
           <div className={styles.payloadPair}>
             <div>
-              <h4>B’s stale request</h4>
+              <h3>B’s stale request</h3>
               <pre>
                 <code>
                   {'PATCH /api/v1/applications/{id}\n{\n  "expected_version": 1,\n  "company_name": "Northwind Labs"\n}'}
@@ -123,7 +131,7 @@ export function HireFluxNotebook() {
               </pre>
             </div>
             <div>
-              <h4>Required outcome</h4>
+              <h3>Required outcome</h3>
               <pre>
                 <code>
                   {'HTTP 409 Conflict\nStored version remains 2.\nNorthwind Robotics survives.'}
@@ -139,7 +147,7 @@ export function HireFluxNotebook() {
             is a no-op. Archive retains the prior status; restore is restricted to
             that status. Required activity and projections commit with the mutation.
           </p>
-          <h4>Provisioning is a lifecycle, not a seed script</h4>
+          <h3>Provisioning is a lifecycle, not a seed script</h3>
           <p>
             Reserve PROVISIONING and a hashed optional idempotency key before seeding
             through ordinary services. READY enables replay of the original identity
@@ -165,7 +173,7 @@ export function HireFluxNotebook() {
 
       <section className={styles.notebookProof} id="evidence-verification" aria-labelledby="notebook-proof-heading">
         <div className={styles.notebookProofHeading}>
-          <h4 id="notebook-proof-heading">Proof / protected behavior and executed scope</h4>
+          <h3 id="notebook-proof-heading">Proof / protected behavior and executed scope</h3>
           <p>Inspect the behavior, the test source, and the dated run separately. Preparation and deployment boundaries follow.</p>
         </div>
 
@@ -187,6 +195,8 @@ export function HireFluxNotebook() {
             <div className={styles.sourceLinks}>
               <SourceLink href={evidence.apiTests}>API and stale-write tests</SourceLink>
               <SourceLink href={evidence.policyTests}>Lifecycle policy tests</SourceLink>
+              <SourceLink href={presentationEvidence.concurrency}>Pinned concurrency decision</SourceLink>
+              <SourceLink href={presentationEvidence.writes}>Versioned-write API tests</SourceLink>
             </div>
           </div>
         </details>
@@ -239,7 +249,7 @@ export function HireFluxNotebook() {
         <details className={styles.disclosure} id="proof-readiness">
           <summary>Boundary / prepared runtime and October 8 assessment</summary>
           <div className={styles.depthContent}>
-            <h4>Implemented preparation, planned runtime</h4>
+            <h3>Implemented preparation, planned runtime</h3>
             <p>
               Current preparation includes durable local workspace boundaries, bounded
               export, resumable erasure, deterministic Lambda packaging, and CDK
@@ -251,7 +261,7 @@ export function HireFluxNotebook() {
               No production traffic, candidate outcome, or operational-security
               guarantee is established by these checks.
             </p>
-            <h4>October 8: read-only deployment assessment</h4>
+            <h3>October 8: read-only deployment assessment</h3>
             <p>
               The shared-account review reached fourteen service families and
               nineteen CloudFormation type schemas. Successful metadata reads do not
@@ -286,4 +296,3 @@ export function HireFluxNotebook() {
     </section>
   )
 }
-

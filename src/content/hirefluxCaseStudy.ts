@@ -41,10 +41,3 @@ export const evidence = {
   homeImplementation: `${hireFlux.repository}/commit/4b9963035dc91d747b3aea5c08483848b4014c48`,
   homeIteration: `${hireFlux.repository}/commit/1ad1ccc704c080692ac92c7e1624fcaaf2d47bae`,
 }
-export const chapters = [
-  { id: 'investigation', label: 'The problem', question: 'Which answer should a candidate trust?' },
-  { id: 'workflow', label: 'The product', question: 'What changed when meaning led the design?' },
-  { id: 'system', label: 'The system', question: 'Where is that meaning enforced?' },
-  { id: 'engineering', label: 'Under pressure', question: 'What happens when edits and requests collide?' },
-  { id: 'verification', label: 'The proof', question: 'What was checked, and what remains?' },
-] as const
