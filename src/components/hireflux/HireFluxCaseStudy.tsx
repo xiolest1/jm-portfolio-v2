@@ -2,11 +2,13 @@ import { useEffect, useRef } from 'react'
 import { hireFlux } from '../../content/projects'
 import { site } from '../../content/site'
 import { evidence } from '../../content/hirefluxCaseStudy'
+import { HireFluxDeployment } from './HireFluxDeployment'
+import { HireFluxIdentity } from './HireFluxIdentity'
 import { HireFluxEngineering } from './HireFluxEngineering'
 import { HireFluxNavigation } from './HireFluxNavigation'
 import { HireFluxNotebook } from './HireFluxNotebook'
 import { HireFluxOpening, HireFluxProduct } from './HireFluxProduct'
-import { RetryScene, SourceLink } from './HireFluxVisuals'
+import { SourceLink } from './HireFluxVisuals'
 import presentation from './HireFluxPresentation.module.css'
 import styles from './HireFluxCaseStudy.module.css'
 
@@ -32,6 +34,8 @@ export function HireFluxCaseStudy() {
     <HireFluxNavigation article={article} />
     <HireFluxProduct />
     <HireFluxEngineering />
+    <HireFluxIdentity />
+    <HireFluxDeployment />
 
     <div ref={archive} className={styles.legacy}>
       <section className={presentation.history} id="investigation" aria-labelledby="investigation-heading">
@@ -43,18 +47,6 @@ export function HireFluxCaseStudy() {
           <p>The redesign consolidated the rules, then separated saved commitments from review suggestions in the composition. A failed refresh still cannot justify an all-clear.</p>
           <a href="#evidence-problem">Inspect the original investigation and alternatives</a>
         </div>
-      </section>
-
-      <section className={styles.recoveryStory} id="demo-lifecycle" aria-labelledby="recovery-title">
-        <div className={styles.recoveryHeading}>
-          <div>
-            <p className={styles.eyebrow}>Another failure / demo entry</p>
-            <h2 id="recovery-title">A lost response.<br /><span>One ready workspace.</span></h2>
-          </div>
-          <p>If creation succeeds but its reply is lost, a same-key retry recovers the ready, unexpired workspace with its original identity and expiry.</p>
-        </div>
-        <RetryScene />
-        <p className={styles.provenance}>Temporary identity avoids signup. Public entry still needs throttling, monitoring, and cost controls; access expiry is not exact-time deletion.</p>
       </section>
 
       <section className={styles.proofChapter} id="verification" data-chapter aria-labelledby="verification-heading">
@@ -78,9 +70,9 @@ export function HireFluxCaseStudy() {
             <span className={styles.plannedLabel}>Production verification · Dec 14, 2026</span>
             <h3 id="future-heading">A bounded public Demo on AWS</h3>
             <dl className={styles.readinessLedger}>
-              <div><dt>Runtime</dt><dd>Amplify serves React. API Gateway invokes FastAPI on Lambda, with owner-scoped DynamoDB storage and Cognito for existing Personal Accounts.</dd></div>
+              <div><dt>Runtime</dt><dd><a href="#fig-deployment">See where HireFlux runs</a> for the hosting, runtime, storage and identity boundaries.</dd></div>
               <div><dt>Release</dt><dd>Protected GitHub checks and separate CDK environments support deliberate publication.</dd></div>
-              <div><dt>Operations</dt><dd>Finite admission, CloudWatch alarms and SNS email support a supervised opening and manual renewal.</dd></div>
+              <div><dt>Operations</dt><dd>The December 14 hosted check qualified access under bounded admission. The December 15 acceptance records the later operating baseline.</dd></div>
             </dl>
             <SourceLink href={`${hireFlux.repository}/blob/main/ARCHITECTURE.md#deployed-topology`}>Deployed architecture diagram</SourceLink>
             {' · '}

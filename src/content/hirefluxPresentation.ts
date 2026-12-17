@@ -55,8 +55,8 @@ export const productImages = {
 export const caseChapters = [
   { id: 'workflow', label: 'The Product', number: '01' },
   { id: 'engineering', label: 'Engineering Correctness', number: '02' },
-  { id: 'investigation', label: 'Design History' },
-  { id: 'demo-lifecycle', label: 'Demo Lifecycle' },
+  { id: 'identity', label: 'Identity and Trust', number: '03' },
+  { id: 'production', label: 'Into Production', number: '04' },
   { id: 'verification', label: 'Verification' },
   { id: 'sources', label: 'Engineering Notebook' },
 ] as const

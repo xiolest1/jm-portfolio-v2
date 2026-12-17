@@ -1,3 +1,5 @@
+import { IdentityEvidence } from './HireFluxIdentity'
+import { identityEvidence } from '../../content/hirefluxIdentityEvidence'
 import { demoCommit, qualificationCommit, evidence } from '../../content/hirefluxCaseStudy'
 import { captureRevision, presentationEvidence } from '../../content/hirefluxPresentation'
 import { SourceLink } from './HireFluxVisuals'
@@ -118,6 +120,8 @@ export function HireFluxNotebook() {
         </div>
       </details>
 
+      <IdentityEvidence />
+
       <details className={styles.disclosure} id="evidence-correctness">
         <summary>Versioned writes, lifecycle, and retry failure handling</summary>
         <div className={styles.depthContent}>
@@ -206,7 +210,9 @@ export function HireFluxNotebook() {
           <div className={styles.depthContent}>
             <p>Injected seed failure returns 503 and attempts FAILED marking with best-effort cleanup. Session-switch tests separately protect identity-specific browser state.</p>
             <div className={styles.sourceLinks}>
-              <SourceLink href={evidence.demoTests}>Demo failure and retry tests</SourceLink>
+              <SourceLink href={evidence.demoTests}>Historical Demo failure and retry tests</SourceLink>
+              <SourceLink href={identityEvidence.demo}>Pinned provisioning source</SourceLink>
+              <SourceLink href={identityEvidence.demoTests}>Pinned Demo tests</SourceLink>
               <SourceLink href={evidence.sessionTests}>Session-switch tests</SourceLink>
             </div>
           </div>
