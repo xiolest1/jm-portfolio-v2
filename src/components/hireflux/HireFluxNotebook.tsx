@@ -2,8 +2,90 @@ import { IdentityEvidence } from './HireFluxIdentity'
 import { identityEvidence } from '../../content/hirefluxIdentityEvidence'
 import { demoCommit, qualificationCommit, evidence } from '../../content/hirefluxCaseStudy'
 import { captureRevision, presentationEvidence } from '../../content/hirefluxPresentation'
+import { operationsEvidence } from '../../content/hirefluxOperationsEvidence'
 import { SourceLink } from './HireFluxVisuals'
 import styles from './HireFluxCaseStudy.module.css'
+
+const operatingRecords = [
+  {
+    id: 'evidence-release',
+    title: 'C08 / December 14 release, qualification and publication',
+    paragraphs: [
+      'Protected PR #7 and revision e902895 identify the changes. Run 49241863891 succeeded on the merged revision: frontend, backend (Python 3.13 and 3.14), lambda-artifact and infra.',
+      'The workflow includes frontend lint and build, contract checks, dependency audits and SBOMs. The artifact job builds the locked Linux Python 3.14 x86-64 package twice and probes it in a Lambda-compatible runtime. CDK assertions and synthesis qualify infrastructure separately.',
+      'The dated deployment record identifies Amplify production job 5 and staging job 23. The production browser exercise is a separate observation.',
+    ],
+    links: [[operationsEvidence.releaseReview, 'Protected review'], [operationsEvidence.release, 'Merged revision'], [operationsEvidence.releaseCI, 'Executed CI and artifact record'], [operationsEvidence.workflow, 'Workflow definition'], [operationsEvidence.operations, 'Publication and hosted record']],
+  },
+  {
+    id: 'evidence-incident',
+    title: 'C09 / Scoped permission correction and repair qualification',
+    paragraphs: [
+      'The pinned CDK change grants dynamodb:UpdateItem on the environment workspace table. It checks for a present leading key in the DEMO_ADMISSION#LEASE# family and the TransactWriteItems enclosing operation. The matched assertion constrains the grant in staging and production definitions.',
+      'Repair CI qualifies merged revision 1189bee. The December 14 hosted record establishes subsequent behavior. The portfolio diagram is explanatory.',
+    ],
+    links: [[operationsEvidence.repair, 'Repair review'], [operationsEvidence.policy, 'Pinned policy source'], [operationsEvidence.policyTests, 'Infrastructure assertion'], [operationsEvidence.repairCI, 'Executed repair CI']],
+  },
+  {
+    id: 'evidence-admission',
+    title: 'C10 / Dated admission policy and accounting tests',
+    paragraphs: [
+      'The December 15 production policy bounded new issuance by lease, UTC day and minute. Staging Demo was off. Closure, expiry and exhaustion can stop fresh issuance. Qualifying retries follow the original reservation rules; issued sessions still expire separately.',
+    ],
+    links: [[operationsEvidence.admission, 'Admission contract'], [operationsEvidence.admissionTests, 'Reservation tests'], [operationsEvidence.operations, 'Accepted operating policy']],
+  },
+  {
+    id: 'evidence-renewal',
+    title: 'C11 / Guarded renewal contract and pending outcome',
+    paragraphs: [
+      'The 15-minute schedule evaluates the enrolled policy version and owner-approved lease. The normal window opens at most 30 minutes early and permits two hours of recovery after the deadline while all checks pass.',
+      'A required billing estimate must be fresh within 36 hours. The US$5 attributed-spend trigger holds renewal, including a forecast when available. This governs eligibility. An authorized closure can disarm renewal and close issuance while preserving accounting and signed-session expiry.',
+      'The December 15 acceptance records deployed and armed automation. The next eligible slot around 3:59 p.m. EST on December 17 was an expectation subject to eligibility. First unattended success remains pending in the accepted record.',
+    ],
+    links: [[operationsEvidence.renewal, 'Pinned renewal contract'], [operationsEvidence.renewalTests, 'Renewal tests'], [operationsEvidence.operations, 'Accepted state and observation cutoff']],
+  },
+  {
+    id: 'evidence-registration-ops',
+    title: 'C07 / Registration governance and dated acceptance',
+    paragraphs: [
+      'Signup, confirmation, resend and recovery have category-specific controls and reserved provider-email headroom. A failed or ambiguous counter transaction stops the affected operation. The December 15 acceptance records open production registration and closed staging registration.',
+    ],
+    links: [[operationsEvidence.registration, 'Registration safeguards'], [operationsEvidence.acceptance, 'Owner acceptance']],
+  },
+  {
+    id: 'evidence-monitoring',
+    title: 'C12 / Production notification delivery and limits',
+    paragraphs: [
+      'The documented production alarm-to-SNS email test included recipient confirmation. A later check confirmed that the subscription still existed. The renewal contract separately describes failure and missing-run alarms. A configured route and a dated receipt establish different things.',
+    ],
+    links: [[operationsEvidence.operations, 'Notification receipt'], [operationsEvidence.renewal, 'Renewal alert design']],
+  },
+  {
+    id: 'evidence-restore',
+    title: 'C13 / Isolated database recovery record',
+    paragraphs: [
+      'The isolated DynamoDB source held four fictional records. The exercise backed them up, restored to a separate target, checked records and configuration, and cleaned up. Policy simulations denied live roles access to the target while the live functions kept their existing table binding.',
+      'A future authorized cutover would require restore verification and reconciliation of deletions made after the selected restore point. End-to-end objectives and Cognito restoration remain unmeasured.',
+    ],
+    links: [[operationsEvidence.restore, 'Executed recovery exercise and scope']],
+  },
+  {
+    id: 'evidence-cost',
+    title: 'C14 / Budgets and incremental estimate',
+    paragraphs: [
+      'The December 15 record describes US$30 production and US$10 staging monthly budgets. The approximately US$0.45 monthly estimate covers added fixed costs for renewal automation and registration safeguards. It excludes existing infrastructure and usage-based charges. This evidence includes no observed bill.',
+    ],
+    links: [[operationsEvidence.operations, 'Dated cost scope'], [operationsEvidence.renewal, 'Separate renewal eligibility threshold']],
+  },
+  {
+    id: 'evidence-completion',
+    title: 'C15 / Formal acceptance and stable maintenance',
+    paragraphs: [
+      'The December 15 owner acceptance closes the original development scope and starts ERA IV. Routine review covers service health, operating controls, notifications and costs. The accepted state is dated and leaves ongoing outcomes open.',
+    ],
+    links: [[operationsEvidence.acceptance, 'Owner acceptance'], [operationsEvidence.roadmap, 'Maintenance phase'], [operationsEvidence.operations, 'Ongoing review scope'], [operationsEvidence.projectCaseStudy, 'HireFlux engineering record']],
+  },
+]
 
 export function HireFluxNotebook() {
   return (
@@ -180,6 +262,18 @@ export function HireFluxNotebook() {
           <h3 id="notebook-proof-heading">Proof / protected behavior and executed scope</h3>
           <p>Inspect the behavior, the test source, and the dated run separately. Preparation and deployment boundaries follow.</p>
         </div>
+
+        {operatingRecords.map(({ id, title, paragraphs, links }) => (
+          <details className={styles.disclosure} id={id} key={id}>
+            <summary>{title}</summary>
+            <div className={styles.depthContent}>
+              {paragraphs.map(paragraph => <p key={paragraph}>{paragraph}</p>)}
+              <div className={styles.sourceLinks}>
+                {links.map(([href, label]) => <SourceLink href={href} key={href}>{label}</SourceLink>)}
+              </div>
+            </div>
+          </details>
+        ))}
 
         <details className={styles.disclosure} id="proof-meaning">
           <summary>Meaning / no invented due date</summary>

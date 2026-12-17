@@ -57,7 +57,7 @@ export const caseChapters = [
   { id: 'engineering', label: 'Engineering Correctness', number: '02' },
   { id: 'identity', label: 'Identity and Trust', number: '03' },
   { id: 'production', label: 'Into Production', number: '04' },
-  { id: 'verification', label: 'Verification' },
+  { id: 'operations', label: 'Operating HireFlux', number: '05' },
   { id: 'sources', label: 'Engineering Notebook' },
 ] as const
 

@@ -1,4 +1,5 @@
 import { identityEvidence } from '../../content/hirefluxIdentityEvidence'
+import { HireFluxRelease } from './HireFluxRelease'
 import { SourceLink } from './HireFluxVisuals'
 import layout from './HireFluxPresentation.module.css'
 import styles from './HireFluxIdentity.module.css'
@@ -54,6 +55,7 @@ export function HireFluxDeployment() {
             </p>
           </details>
         </figure>
+        <HireFluxRelease />
       </div>
     </section>
   )

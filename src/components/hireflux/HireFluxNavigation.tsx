@@ -22,9 +22,11 @@ function revealFragment(target: HTMLElement, focus = false) {
   const alias = target.id as keyof typeof fragmentAliases
   const headingId = Object.hasOwn(fragmentAliases, alias) ? fragmentAliases[alias] : target.getAttribute('aria-labelledby')
   const heading = headingId && !headingId.includes(' ') ? document.getElementById(headingId) : null
+  const summary = target.id === 'chapter-index' ? target.querySelector('summary') : null
+  const mobileChapterControl = summary?.getClientRects().length ? summary : null
   const destination = target instanceof HTMLDetailsElement
     ? target.querySelector('summary') ?? target
-    : heading ?? target
+    : mobileChapterControl ?? heading ?? target
   destination.scrollIntoView({ block: 'start', behavior: 'instant' })
 
   if (focus) {

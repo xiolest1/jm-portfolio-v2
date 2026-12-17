@@ -1,0 +1,113 @@
+.stack > * + * { margin-top: .7rem; }
+.incident {
+  position: relative;
+  isolation: isolate;
+  padding-block: clamp(1.8rem, 4.4vw, 4rem);
+  border-block: 1px solid #634a56;
+  background: #211822;
+  box-shadow: 0 0 0 100vmax #211822;
+  clip-path: inset(0 -100vmax);
+}
+.incident > header h3 {
+  max-width: 20ch;
+  font-size: clamp(1.9rem, 4.4vw, 3.75rem);
+  letter-spacing: -.045em;
+}
+.incidentSpread {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+  align-items: start;
+  gap: clamp(1.05rem, 2.4vw, 2rem) var(--gap);
+  margin-top: clamp(1.35rem, 3.3vw, 2.85rem);
+}
+.incidentSpread h4 { font-size: clamp(1.15rem, 1.7vw, 1.45rem); }
+.incidentSpread p { max-width: 58ch; }
+.incident code { color: var(--technical); font: .89em/1.5 var(--font-mono); }
+.incident .failure { background: var(--figure); border-color: #a46d79; }
+.failure .denied { border-color: #bc7685; background: #351e2b; }
+.denied span { color: var(--conflict); font-size: .875rem; }
+.incident .atomicEnd { margin-top: .9rem; color: var(--conflict); }
+.fix { padding-inline-start: .85rem; border-inline-start: 2px solid var(--technical); }
+.receipts > div {
+  display: grid;
+  grid-template-columns: minmax(7rem, 1fr) minmax(0, 2fr);
+  align-items: baseline;
+  gap: .18rem .75rem;
+  border-top: 1px solid #674f60;
+  padding-block: .42rem;
+}
+.receipts dt { color: var(--technical); font-size: .875rem; font-weight: 650; }
+.receipts dd > span { display: block; }
+.receipts dd > a { display: inline-block; padding-block: .2rem; }
+.incident > .incidentLimit { margin-top: 1.15rem; }
+.frame {
+  border: 1px solid var(--color-line);
+  background: var(--figure);
+  padding: clamp(.95rem, 2.25vw, 2rem);
+}
+.frame > p { max-width: 76ch; }
+.lifetimes, .guard, .costs {
+  display: grid;
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  gap: 1.25rem var(--gap);
+}
+.lifetimes > div { padding-top: .8rem; border-top: 3px solid var(--technical); }
+.lifetimes > .session { border-top-style: dashed; border-color: var(--accepted); }
+.lifetimes strong { display: block; font-size: clamp(1.45rem, 3vw, 2.7rem); font-weight: 650; line-height: 1.2; }
+.lifetimes dd { max-width: 59ch; margin-top: .55rem; }
+.guard { align-items: start; }
+.guard h3 { max-width: 23ch; }
+.guard > div:first-child > p { max-width: 60ch; }
+.eligible, .held { border-inline-start: 2px solid var(--accepted); background: var(--figure); padding: .65rem .85rem; }
+.held { border-color: var(--conflict); }
+.eligible p + p, .held p + p { margin-top: .25rem; }
+.pending strong { color: var(--technical); }
+.registration {
+  border-block: 1px solid var(--color-line);
+  padding-block: .8rem;
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 4fr);
+  align-items: baseline;
+  gap: .4rem var(--gap);
+}
+.registration h3 { font-size: clamp(1.15rem, 1.8vw, 1.45rem); }
+.registration p, .operatingPair p { max-width: 63ch; }
+.operatingPair > section { border-top: 1px solid var(--boundary); padding-top: .85rem; }
+.restoreSteps {
+  padding-inline-start: 1.4rem;
+  color: var(--color-body);
+}
+.restoreSteps li { padding-inline-start: .2rem; }
+.restoreSteps li + li { margin-top: .2rem; }
+.restoreSteps li::marker { color: var(--technical); }
+.costs { grid-template-columns: repeat(3,minmax(0,1fr)); }
+.costs > div { border-top: 1px solid var(--boundary); padding-top: .7rem; }
+.costs dt { color: var(--color-body); line-height: 1.4; }
+.costs dd { color: var(--color-text); font-size: clamp(1.65rem, 3.65vw, 3.15rem); font-weight: 650; line-height: 1.2; }
+.frame .costNote { margin-top: .9rem; }
+.chapterReturn { display: none; }
+.conclusion { background: radial-gradient(ellipse at 29% 60%, #2d202a 0%, var(--color-bg) 64%); }
+.conclusion h2 { max-width: 18ch; font-size: clamp(2.25rem, 5.1vw, 4.5rem); letter-spacing: -.047em; }
+.conclusion p:not([class]) { max-width: 72ch; }
+.conclusion .maintenance { margin-top: 1rem; padding-inline-start: .85rem; border-inline-start: 2px solid var(--boundary); }
+.maintenance h3 { font-size: 1.125rem; margin-bottom: .2rem; }
+
+@media (forced-colors: active) {
+  .failure .denied { border-style: dashed; }
+  .fix,.held,.eligible { border-inline-width: 4px; }
+}
+
+@media (max-width: 67.5rem), (max-height: 45rem) {
+  .chapterReturn { display: inline-flex; min-height: 44px; align-items: center; }
+}
+
+@media (max-width: 47rem) {
+  .incidentSpread, .lifetimes, .guard, .registration { grid-template-columns: minmax(0,1fr); }
+}
+
+@media (max-width: 34rem) {
+  .receipts > div { grid-template-columns: minmax(0,1fr); }
+  .costs { grid-template-columns: minmax(0,1fr); gap: .55rem; }
+  .costs > div { display: grid; grid-template-columns: minmax(0,1fr) auto; align-items: baseline; gap: .65rem; }
+  .costs dd { font-size: 1.65rem; }
+}
