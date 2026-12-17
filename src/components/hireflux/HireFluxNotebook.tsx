@@ -1,4 +1,4 @@
-import { demoCommit, qualificationCommit, evidence } from '../content/hirefluxCaseStudy'
+import { demoCommit, qualificationCommit, evidence } from '../../content/hirefluxCaseStudy'
 import { SourceLink } from './HireFluxVisuals'
 import styles from './HireFluxCaseStudy.module.css'
 

@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { site } from '../content/site'
+import { site } from '../../content/site'
 import { ProfessionalFoundation } from './ProfessionalFoundation'
 import styles from './ProfessionalJourney.module.css'
 

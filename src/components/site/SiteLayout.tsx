@@ -1,5 +1,5 @@
 import { useState, type ReactNode } from 'react'
-import { site } from '../content/site'
+import { site } from '../../content/site'
 import { BootSequence } from './BootSequence/BootSequence'
 import styles from './SiteLayout.module.css'
 import homeSpatial from './HomepageSpatial.module.css'

@@ -1,4 +1,4 @@
-import { softwareFoundation, type FoundationCourse } from '../content/softwareFoundation'
+import { softwareFoundation, type FoundationCourse } from '../../content/softwareFoundation'
 import styles from './CourseworkExperience.module.css'
 
 function CourseText({ course, number }: { course: FoundationCourse; number: string }) {

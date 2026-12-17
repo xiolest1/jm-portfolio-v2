@@ -2,8 +2,8 @@ import { useEffect } from 'react'
 import { ProfessionalJourney } from './ProfessionalJourney'
 import { HireFluxProductScene, LibraryContributionScene, RcControlPath } from './HomeProjectScenes'
 import { useJourneyMotion } from './useJourneyMotion'
-import { hireFlux, libraryProject, rcProject } from '../content/projects'
-import { site } from '../content/site'
+import { hireFlux, libraryProject, rcProject } from '../../content/projects'
+import { site } from '../../content/site'
 import styles from './PortfolioHome.module.css'
 
 function ExternalLink({ href, children }: { href: string; children: string }) {

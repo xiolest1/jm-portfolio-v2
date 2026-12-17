@@ -1,4 +1,4 @@
-import { hireFlux } from '../content/projects'
+import { hireFlux } from '../../content/projects'
 import styles from './HomeProjectScenes.module.css'
 
 export function HireFluxProductScene() {

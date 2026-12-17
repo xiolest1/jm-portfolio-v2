@@ -12,6 +12,9 @@ dist
 dist-ssr
 *.local
 
+# Generated local visual validation; permanent assets remain tracked.
+/tmp/visual-review/
+
 # Editor directories and files
 .vscode/*
 !.vscode/extensions.json

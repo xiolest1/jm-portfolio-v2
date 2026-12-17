@@ -1,5 +1,5 @@
-import { PortfolioHome } from './components/PortfolioHome'
-import { SiteLayout } from './components/SiteLayout'
+import { PortfolioHome } from './components/home/PortfolioHome'
+import { SiteLayout } from './components/site/SiteLayout'
 
 export default function App() {
   return (

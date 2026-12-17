@@ -1,56 +1,115 @@
-# Portfolio v2
+# Portfolio V2
 
-Hi. This repo is my personal site. It opens with a fake BIOS boot screen because I grew up watching machines POST and I still think that little moment of “the computer is waking up” feels honest. After that you get the normal stuff: who I am, what I studied, where I worked, certs, skills, and projects with real screenshots and links.
+Joan Morillo's portfolio and HireFlux engineering case study. Built with React 19,
+TypeScript, Vite 8, and CSS Modules. This is a static multi-page application; it
+does not use a client-side router or require an application server.
 
-If you are here to hire or review work, skim the showcase and click through the demos. If you are here to fork or borrow ideas, the content lives in plain TypeScript files so you are not hunting through JSX to fix a typo.
+## Pages and entry points
 
-## What it does
+- `/`: `index.html` -> `src/main.tsx` -> `App` -> `SiteLayout` and `PortfolioHome`.
+- `/hireflux`: `hireflux.html` -> `src/hireflux.tsx` -> `SiteLayout` and
+  `HireFluxCaseStudy`.
 
-The first screen pretends to be firmware: lines scroll, fake resources load, then you hit Start (or skip with Esc if you are in a hurry). The main page is one long scroll with anchors for About, Projects, and Contact. Project cards pull images from `public/` and send people out to GitHub or live demos.
+`vite.config.ts` declares both HTML inputs and `appType: 'mpa'`. Keep these entries
+when changing component organization. The case study's interactive examples are
+portfolio illustrations, not requests to a running HireFlux backend.
 
-Come back later and the intro can auto skip. I stash a flag in `localStorage` (`portfolio_intro_completed`). The footer has “Replay boot intro” if you want the drama again. If your OS asks for reduced motion, the boot shortens and the floating rocks in the background freeze. That is not an afterthought; nobody should get seasick from a portfolio.
+## Source organization
 
-## How it is laid out
-
+```text
+src/
+  App.tsx, main.tsx, hireflux.tsx   Page composition and React entries
+  index.css                       Shared colors, type, focus and motion defaults
+  components/
+    site/                         SiteLayout, site styles and optional BootSequence
+    home/                         Homepage, projects, professional journey,
+                                  technical foundation, coursework and entrance hook
+    hireflux/                     Case study, interactive scenes and source notebook
+  content/                        TypeScript content and evidence records
+public/
+  favicon.svg, profile.jpg
+  projects/                       Product screenshots and project photography
 ```
-Boot  →  Start / Skip / Esc
-Showcase  →  hero, then About, Projects, Contact
-```
 
-Most copy is not buried in components. Edit these and you are done:
+CSS Modules remain beside their components. `site/HomepageSpatial.module.css`
+styles the homepage variant of the shared layout. `home/useJourneyMotion.ts`
+belongs to the homepage. Case-study components share their existing case-study
+stylesheet.
 
-| What you are changing | Open this |
-|------------------------|-----------|
-| Name, photo, bio, social links | `src/content/site.ts` |
-| School, jobs, certificates, skills | `src/content/resume.ts` |
-| Projects, thumbnails, URLs | `src/content/projects.ts` |
-| Images on disk | `public/` (`profile.jpg`, `projects/…`) |
+## Content and assets
 
-Behind the UI there is a canvas layer with slow drifting “asteroids” and a warm gradient on the body. The panels on top use blur and transparency so you still see a hint of motion without fighting the text.
+- `src/content/site.ts`: identity, pronunciation, portrait path, contact and profiles.
+- `src/content/resume.ts`: professional experience, education and credentials.
+- `src/content/projects.ts`: project metadata, image paths and repository links.
+- `src/content/softwareFoundation.ts`: technical skills and completed coursework.
+- `src/content/hirefluxCaseStudy.ts`: chapters, revision references and source evidence.
 
-## Stack (the boring but useful part)
+Some presentation copy remains in JSX; editing a content module does not replace
+every label or paragraph. Public assets use root-relative URLs such as
+`/projects/library-search.png`, independent of component file locations.
+HireFlux screenshot captions identify their captured milestone; they should not
+be assumed to show the latest HireFlux revision. DM Sans and IBM Plex Mono are
+loaded from Google Fonts through `src/index.css`.
 
-React 19 and TypeScript, Vite for dev and builds, CSS Modules plus a shared token file in `src/index.css`. The space junk is hand rolled Canvas 2D, no extra animation library. ESLint keeps me from shipping obvious footguns during refactors.
+## Development and validation
 
-## Run it locally
+Use a Node.js release supported by the installed Vite version, then install the
+locked dependencies:
 
 ```bash
-npm install
+npm ci
 npm run dev
 ```
 
+For a production build and local inspection:
+
 ```bash
+npm run lint
 npm run build
 npm run preview
-npm run lint
+git diff --check
 ```
 
-## Ship it
+Open both `/` and `/hireflux` using the URL printed by Vite. Check direct loading,
+refresh, navigation anchors, keyboard access, reduced motion and mobile layouts.
+The repository currently has no test script or owned browser-capture tooling.
+Vite preview serves the local `dist/` build; it does not establish what is deployed.
 
-`npm run build` drops a static site into `dist/`. I deploy on Vercel: connect the repo, build command `npm run build`, output `dist`. [`vercel.json`](vercel.json) has SPA style rewrites if routes grow later. No secrets, no server, no env vars to remember.
+On Windows, the default npm command shell can fail when the checkout path contains
+an ampersand. If PowerShell 7 is available on `PATH`, select it per command without
+changing global npm configuration:
 
-## That intro flag again
+```bash
+npm --script-shell pwsh run lint
+npm --script-shell pwsh run build
+npm --script-shell pwsh run dev
+```
 
-Finish the boot once and this browser remembers. Clear it anytime with **Replay boot intro** in the footer. The key name is `portfolio_intro_completed` if you are poking around in devtools.
+## BIOS and motion
 
-Thanks for reading. If something looks off, open an issue or message me on the links in the site.
+Content loads immediately. **Replay system boot** in the footer opens an optional
+native dialog; Close or Escape dismisses it. There is no mandatory boot gate,
+remembered intro flag, or full-page Canvas background.
+
+Homepage entrances use CSS and `useJourneyMotion` with an IntersectionObserver.
+Coursework and technical glyphs are static. The HireFlux page uses scene/chapter
+observers and finite, optional system/concurrency playback. Existing CSS and
+component logic respect reduced-motion preferences. No animation library is used.
+
+## Build and hosting
+
+`npm run build` runs TypeScript checking and Vite, emitting both pages and assets
+into `dist/`. Vercel uses build command `npm run build` and output directory `dist`.
+`vercel.json` enables `cleanUrls` and disables trailing slashes. It contains no
+blanket SPA rewrite; preserve the two-page configuration when changing paths.
+
+## Generated development material
+
+Keep local screenshots, recordings, traces, temporary validation reports and
+generated archives under `tmp/visual-review/`, which is ignored. Dependencies and
+build output are also ignored. Permanent, approved website assets belong in
+`public/` and remain tracked.
+
+This output convention does not provide a capture command, an archival system, or
+a backup. Historical development material outside this checkout is a separate
+preservation concern and should not be moved or deleted by routine cleanup.
