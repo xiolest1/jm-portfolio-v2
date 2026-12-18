@@ -56,6 +56,7 @@ export function HireFluxNavigation({ article }: { article: RefObject<HTMLElement
     })
     let positions: { id: Location; top: number }[] = []
     let edge = 0
+    let bottom = 0
     let frame = 0
     let initialAlignment = 0
     let initialHash = window.location.hash
@@ -66,11 +67,16 @@ export function HireFluxNavigation({ article }: { article: RefObject<HTMLElement
       if (needsMeasurement) {
         positions = sections.map(({ id, element }) => ({ id, top: element.getBoundingClientRect().top + window.scrollY }))
           .sort((a, b) => a.top - b.top)
-        edge = Math.max(window.innerHeight * .23, getComputedStyle(nav).position === 'sticky' ? nav.offsetHeight + 22 : 88)
+        const sticky = getComputedStyle(nav).position === 'sticky'
+        const height = nav.offsetHeight
+        edge = Math.max(window.innerHeight * .23, sticky ? height + 22 : 88)
+        bottom = document.documentElement.scrollHeight - window.innerHeight
+        document.documentElement.style.setProperty('--case-rail', (height + 12) + 'px')
         needsMeasurement = false
       }
       const atLine = positions.findLast(({ top }) => top <= window.scrollY + edge)?.id ?? 'overview'
-      setActive(atLine)
+      // The closing may be too short to reach the reading line on tall screens.
+      setActive(window.scrollY >= bottom - 1 ? 'limits' : atLine)
     }
 
     function schedule() {
@@ -96,6 +102,7 @@ export function HireFluxNavigation({ article }: { article: RefObject<HTMLElement
       if (!target || !page?.contains(target)) return
 
       event.preventDefault()
+      stopInitialAlignment()
       if (jump.current?.contains(anchor)) jump.current.open = false
       if (window.location.hash !== anchor.hash) window.history.pushState(null, '', anchor.hash)
       revealFragment(target, true)
@@ -146,6 +153,7 @@ export function HireFluxNavigation({ article }: { article: RefObject<HTMLElement
 
     return () => {
       lifecycle.abort()
+      document.documentElement.style.removeProperty('--case-rail')
       sizes.disconnect()
       cancelAnimationFrame(frame)
       cancelAnimationFrame(initialAlignment)

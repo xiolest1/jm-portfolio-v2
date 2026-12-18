@@ -1,29 +1,22 @@
-import { hireFlux } from './projects'
-import { captureRevision } from './hirefluxPresentation'
+import { record, revisions, source } from './hirefluxSources'
 
-export const releaseRevision = 'e902895a46e966e43471a3028d0e068b1bc7ae53'
-export const acceptanceRevision = 'e05b320dddcf155ebabab6c379ded362ae8a20ff'
-const repairRevision = '41feab0fba7f83f1c404918fc246cc0ecf2c6ef7'
-const root = hireFlux.repository
-const source = (revision: string, path: string) => `${root}/blob/${revision}/${path}`
-
+// The incident and hosted check also surface these receipts in the primary story.
 export const operationsEvidence = {
-  release: `${root}/commit/${releaseRevision}`,
-  releaseReview: `${root}/pull/7`,
-  releaseCI: `${root}/actions/runs/49241863891`,
-  workflow: source(releaseRevision, '.github/workflows/quality.yml'),
-  repair: `${root}/pull/5`,
-  repairCI: `${root}/actions/runs/49174666898`,
-  policy: source(repairRevision, 'infra/lib/backend/backend-api.ts'),
-  policyTests: source(repairRevision, 'infra/test/backend.test.ts'),
-  operations: source(acceptanceRevision, 'docs/operations.md'),
-  admission: source(captureRevision, 'docs/production-admission-readiness.md'),
-  admissionTests: source(captureRevision, 'backend/tests/integration/test_demo_admission.py'),
-  renewal: source(captureRevision, 'docs/demo-renewal.md'),
-  renewalTests: source(captureRevision, 'backend/tests/unit/test_demo_renewal.py'),
-  registration: source(captureRevision, 'docs/personal-account-registration.md'),
-  restore: source(acceptanceRevision, 'docs/operations.md#recovery-evidence'),
-  acceptance: `${root}/pull/14`,
-  roadmap: source(acceptanceRevision, 'docs/roadmap.md'),
-  projectCaseStudy: source(acceptanceRevision, 'docs/portfolio/case-study.md'),
-}
+  release: record(`commit/${revisions.release}`),
+  releaseReview: record('pull/7'),
+  releaseCI: record('actions/runs/49241863891'),
+  workflow: source('.github/workflows/quality.yml', 'release'),
+  repair: record('pull/5'),
+  repairCI: record('actions/runs/49174666898'),
+  policy: source('infra/lib/backend/backend-api.ts', 'repair'),
+  policyTests: source('infra/test/backend.test.ts', 'repair'),
+  operations: source('docs/operations.md', 'acceptance'),
+  admission: source('docs/production-admission-readiness.md'),
+  admissionTests: source('backend/tests/integration/test_demo_admission.py'),
+  renewal: source('docs/demo-renewal.md'),
+  renewalTests: source('backend/tests/unit/test_demo_renewal.py'),
+  restore: source('docs/operations.md#recovery-evidence', 'acceptance'),
+  acceptance: record('pull/14'),
+  roadmap: source('docs/roadmap.md', 'acceptance'),
+  projectCaseStudy: source('docs/portfolio/case-study.md', 'acceptance'),
+} as const

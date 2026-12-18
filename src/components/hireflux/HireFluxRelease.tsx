@@ -6,9 +6,8 @@ import styles from './HireFluxOperations.module.css'
 export function HireFluxRelease() {
   return <>
     <section className={layout.scene} id="verification" aria-labelledby="verification-heading">
-      <span id="proof" className={layout.alias} />
       <div className={layout.figureLabel}>
-        <h3 id="verification-heading">Qualification has distinct stages.</h3>
+        <h3 id="verification-heading"><span id="proof">Qualification has distinct stages.</span></h3>
         <span className={layout.meta}>December 14, 2026 release</span>
       </div>
       <ol className={layout.flow}>
@@ -17,7 +16,7 @@ export function HireFluxRelease() {
         <li><span className={layout.meta}>03 / Published</span><strong>Environment release</strong><p>Amplify published production job 5 and staging job 23.</p></li>
         <li><span className={layout.meta}>04 / Hosted behavior</span><strong>Exercise the actual UI</strong><p>A browser verified the production Demo workflow and reservation accounting.</p></li>
       </ol>
-      <p className={layout.proofLine}><a href="#evidence-release">Inspect the dated release records</a></p>
+      <p className={layout.proofLine}><a href="#evidence-verification">Inspect the dated release records</a></p>
     </section>
 
     <section className={`${layout.scene} ${styles.incident}`} id="incident" aria-labelledby="incident-title">

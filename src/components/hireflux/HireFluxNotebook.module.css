@@ -1,0 +1,63 @@
+.group + .group { margin-top: 1.45rem; }
+.group h3 {
+  font-size: 1.16rem;
+  color: var(--technical);
+  margin-bottom: .4rem;
+}
+
+.entry { border-bottom: 1px solid var(--color-line); }
+.entry:first-of-type { border-top: 1px solid var(--color-line); }
+.entry summary {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 13.5rem) auto;
+  align-items: start;
+  min-height: 44px;
+  gap: .4rem .85rem;
+  padding-block: .7rem;
+  cursor: pointer;
+  list-style: none;
+}
+.entry summary::-webkit-details-marker { display: none; }
+.entry summary:focus-visible { outline-offset: 2px; }
+.entry summary strong { font-weight: 650; font-size: 1rem; line-height: 1.45; }
+.entry summary > span { margin-top: .18rem; }
+.entry[open] strong, .mark { color: var(--color-accent); }
+.mark { font: 1rem/1.25 var(--font-mono); }
+.mark::before { content: '+'; }
+.entry[open] .mark::before { content: '−'; }
+
+.detail {
+  padding: .65rem .75rem .65rem .95rem;
+  border-left: 2px solid var(--boundary);
+  background: #1c1621;
+}
+.detail > p { max-width: 72ch; }
+.detail p + p { margin-top: .6rem; }
+.detail p:last-child { margin-top: .25rem; column-gap: 1rem; max-width: 88ch; }
+
+.history { margin-top: clamp(2rem, 4vw, 3.25rem); }
+.archive {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.25rem var(--gap);
+  margin-top: 1.25rem;
+}
+.archive > div { padding-left: .9rem; border-left: 2px solid var(--boundary); }
+.archive p { margin-top: .3rem; max-width: 56ch; }
+.archive code { font: .9em var(--font-mono); }
+.indexLink { display: none; }
+
+@media (hover: hover) {
+  .entry summary:hover strong { color: var(--color-accent); }
+}
+@media (max-width: 67.5rem), (max-height: 45rem) {
+  .indexLink { display: inline-flex; align-items: center; min-height: 44px; }
+}
+@media (max-width: 47rem) {
+  .entry summary { grid-template-columns: minmax(0, 1fr) auto; gap: .25rem .65rem; padding-block: .6rem; }
+  .entry summary > span { margin: 0; }
+  .entry summary > span:first-of-type { grid-column: 1; font-size: .75rem; }
+  .mark { grid-area: 1 / 2 / span 2; }
+  .archive { grid-template-columns: minmax(0, 1fr); }
+  .group + .group { margin-top: 1.12rem; }
+}

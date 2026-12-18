@@ -1,18 +1,4 @@
-import { hireFlux } from './projects'
-
 export const captureRevision = '8c7ba4588d466ad59753f21782f406013ac10cc9'
-const pinnedSource = (path: string) => `${hireFlux.repository}/blob/${captureRevision}/${path}`
-
-export const presentationEvidence = {
-  home: pinnedSource('docs/home-implementation-contract.md'),
-  decisions: pinnedSource('frontend/src/features/workspace/homeDecisionModel.test.ts'),
-  client: pinnedSource('frontend/src/api/client.ts'),
-  architecture: pinnedSource('ARCHITECTURE.md'),
-  persistence: pinnedSource('docs/dynamodb-access-patterns.md'),
-  concurrency: pinnedSource('docs/adr/0003-archive-and-optimistic-concurrency.md'),
-  writes: pinnedSource('backend/tests/integration/test_api_flow.py'),
-}
-
 export type ProductImage = {
   wide: readonly [file: string, width: number, height: number]
   narrow: readonly [file: string, width: number, height: number]

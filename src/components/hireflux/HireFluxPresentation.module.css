@@ -80,7 +80,7 @@
 }
 
 .opening figcaption, .chapter figcaption { margin-top: .75rem; }
-.opening code { font: .88em/1.45 var(--font-mono); color: var(--technical); }
+.opening code, .chapter .flow code { font: .88em/1.45 var(--font-mono); color: var(--technical); }
 
 .caseStudy .eyebrow, .meta {
   font: 400 .8125rem/1.45 var(--font-mono);
@@ -227,7 +227,6 @@
 
 .chapter { padding-block: clamp(2.9rem, 5.8vw, 5.35rem); border-top: 1px solid var(--color-line); }
 .product { padding-top: clamp(2.25rem, 4.3vw, 4.5rem); }
-.alias { display: block; height: 0; }
 .chapterHead {
   display: grid;
   grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
@@ -301,17 +300,6 @@
 .flow strong { margin-top: .4rem; line-height: 1.3; }
 .flow p { margin-top: .4rem; font-size: .9375rem; }
 .chapter .response { border-block: 1px solid var(--boundary); padding: .55rem 0; margin-top: .8rem; }
-.layerDetail { margin-top: .65rem; max-width: 72ch; }
-.layerDetail summary {
-  display: list-item;
-  min-height: 44px;
-  padding-block: .65rem;
-  color: var(--technical);
-  cursor: pointer;
-  font-size: .9375rem;
-  font-weight: 600;
-}
-.layerDetail p { margin-top: .35rem; }
 .dataPair { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .stack > * + * { margin-top: 1rem; }
 .atomic {
@@ -413,12 +401,8 @@
 .outcome p { margin-top: .25rem; }
 .srOnly { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
-.history { border-top: 1px solid var(--color-line); padding-top: 1.5rem; }
-.history a { color: var(--color-accent); }
-.history p + div { margin-top: 1rem; }
-
 @supports selector(:has(*)) {
-  :global(html):has(.caseStudy) { scroll-padding-top: 4.1rem; }
+  :global(html):has(.caseStudy) { scroll-padding-top: var(--case-rail, 4.1rem); }
 }
 
 @media (hover: hover) {

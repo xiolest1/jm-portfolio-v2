@@ -77,34 +77,6 @@
 .environments dt { color: var(--technical); font-weight: 650; }
 .environments dd { margin-top: .25rem; font-size: .9375rem; }
 
-.topologyEvidence { margin-top: .7rem; border-top: 1px solid var(--color-line); }
-.topologyEvidence summary {
-  display: list-item;
-  min-height: 44px;
-  padding-block: .55rem;
-  color: var(--technical);
-  font-size: .9375rem;
-  cursor: pointer;
-}
-
-.evidenceDetail { border-bottom: 1px solid var(--color-line); }
-.evidenceDetail summary {
-  display: list-item;
-  min-height: 48px;
-  padding: .9rem .25rem;
-  color: var(--color-body);
-  cursor: pointer;
-}
-.evidenceDetail summary span {
-  display: inline-block;
-  margin-inline-start: .5rem;
-  color: var(--technical);
-  font: .75rem/1.5 var(--font-mono);
-}
-.evidenceDetail > p { max-width: 72ch; padding-inline: .25rem; margin-block-end: .7rem; }
-.evidenceDetail .proofLine { margin: 0; }
-.evidenceDetail a { color: var(--color-accent); margin-inline-end: 1rem; }
-
 @media (max-width: 56rem) {
   .identityMap, .split { grid-template-columns: minmax(0, 1fr); }
   .identityMap { gap: 1rem; }

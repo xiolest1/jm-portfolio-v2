@@ -1,6 +1,4 @@
-import { identityEvidence } from '../../content/hirefluxIdentityEvidence'
 import { HireFluxRelease } from './HireFluxRelease'
-import { SourceLink } from './HireFluxVisuals'
 import layout from './HireFluxPresentation.module.css'
 import styles from './HireFluxIdentity.module.css'
 
@@ -43,17 +41,8 @@ export function HireFluxDeployment() {
             <div><dt>Production</dt><dd>Separate copies of those resources, with production policy.</dd></div>
           </dl>
           <figcaption>
-            This shows resource separation. Managed hosting and one packaged backend simplify the deployment shape. Provider dependencies and Lambda packaging still need qualification. <a href="#system">See the logical application view</a>.
+            This shows resource separation. Managed hosting and one packaged backend simplify the deployment shape. Provider dependencies and Lambda packaging still need qualification. <a href="#system">See the logical application view</a> or <a href="#evidence-deployment">inspect the deployment evidence</a>.
           </figcaption>
-          <details className={styles.topologyEvidence} id="evidence-deployment">
-            <summary>Infrastructure source, assertions and deployment record</summary>
-            <p className={layout.proofLine}>
-              <SourceLink href={identityEvidence.architecture}>Deployed topology</SourceLink>
-              <SourceLink href={identityEvidence.infrastructure}>CDK definition</SourceLink>
-              <SourceLink href={identityEvidence.infrastructureTests}>Infrastructure assertions</SourceLink>
-              <SourceLink href={identityEvidence.operations}>Dated deployment record</SourceLink>
-            </p>
-          </details>
         </figure>
         <HireFluxRelease />
       </div>

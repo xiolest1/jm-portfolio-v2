@@ -1,6 +1,4 @@
 import { hireFlux } from '../../content/projects'
-import { identityEvidence } from '../../content/hirefluxIdentityEvidence'
-import { SourceLink } from './HireFluxVisuals'
 import layout from './HireFluxPresentation.module.css'
 import styles from './HireFluxIdentity.module.css'
 
@@ -37,7 +35,7 @@ function OwnershipBoundary() {
 
 function SessionIsolation() {
   return (
-    <div className={`${layout.scene} ${styles.split}`} id="fig-session" aria-labelledby="session-heading">
+    <div className={`${layout.scene} ${styles.split}`} id="fig-session" role="group" aria-labelledby="session-heading">
       <div className={styles.tight}>
         <p className={layout.eyebrow}>Browser session boundary</p>
         <h3 id="session-heading">A late response belongs to its old workspace.</h3>
@@ -73,12 +71,12 @@ function DemoProvisioning() {
 
 function AccountLifecycle() {
   return (
-    <div className={`${layout.scene} ${styles.split}`} id="fig-account" aria-labelledby="account-heading">
+    <div className={`${layout.scene} ${styles.split}`} id="fig-account" role="group" aria-labelledby="account-heading">
       <div className={styles.stack}>
         <p className={layout.eyebrow}>Personal Account lifecycle</p>
         <h3 id="account-heading">Persistent data needs an exit path.</h3>
         <p>Registration uses admission checks and email confirmation. After sign-in, the application callback exchanges the code and bootstraps a workspace for the verified Cognito subject.</p>
-        <p className={layout.small}>The December 15 acceptance recorded hosted signup, confirmation and arrival at the persistent workspace. <a href={hireFlux.demo}>Check current access in HireFlux</a>.</p>
+        <p className={layout.small}>The December 15 acceptance recorded hosted signup and email confirmation in production. <a href={hireFlux.demo}>Check current access in HireFlux</a>.</p>
       </div>
       <div className={styles.stack}>
         <p>Returning users can export their application list as CSV. Bounded workspace JSON export and account deletion require recent authentication.</p>
@@ -108,34 +106,5 @@ export function HireFluxIdentity() {
         </div>
       </div>
     </section>
-  )
-}
-
-export function IdentityEvidence() {
-  return (
-    <>
-      <details className={styles.evidenceDetail} id="evidence-identity">
-        <summary>Identity checks and browser isolation <span>Source · Tests</span></summary>
-        <p>FastAPI verifies the presented credential. For Personal Accounts, the configured token checks and provider binding establish the Cognito subject; the server derives the owner rather than taking one from the request body. PKCE binds the code exchange to the initiating login. Browser generation checks suppress old results and callbacks across identity changes.</p>
-        <p className={layout.proofLine}>
-          <SourceLink href={identityEvidence.credentials}>Credential routing source</SourceLink>
-          <SourceLink href={identityEvidence.cognito}>Access-token verification</SourceLink>
-          <SourceLink href={identityEvidence.session}>Session boundary ADR</SourceLink>
-          <SourceLink href={identityEvidence.sessionTests}>Session isolation tests</SourceLink>
-        </p>
-      </details>
-      <details className={styles.evidenceDetail} id="evidence-account">
-        <summary>Registration, export and erasure <span>Source · Dated hosted evidence</span></summary>
-        <p>Admission and email controls can stop registration requests when capacity or accounting cannot be confirmed. The hosted milestone verifies signup and confirmation for the fixture; it does not establish an ongoing registration state or a hosted erasure exercise.</p>
-        <p>JSON export is a bounded workspace copy, not a transactional snapshot or an infrastructure archive. A workspace freeze prevents supported durable writes during erasure. The live data is strongly verified before provider finalization. The deletion record prevents accidental recreation and supports reconciliation; backup and log retention are separate.</p>
-        <p className={layout.proofLine}>
-          <SourceLink href={identityEvidence.registration}>Registration safeguards</SourceLink>
-          <SourceLink href={identityEvidence.accepted}>December 15 acceptance</SourceLink>
-          <SourceLink href={identityEvidence.export}>Export contract</SourceLink>
-          <SourceLink href={identityEvidence.erasure}>Erasure decision</SourceLink>
-          <SourceLink href={identityEvidence.privacy}>Privacy and retention scope</SourceLink>
-        </p>
-      </details>
-    </>
   )
 }

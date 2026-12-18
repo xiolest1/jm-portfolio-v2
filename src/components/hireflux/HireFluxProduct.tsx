@@ -78,9 +78,8 @@ export function HireFluxProduct() {
   return (
     <section className={`${styles.chapter} ${styles.product}`} id="workflow" aria-labelledby="workflow-heading">
       <div className={styles.page}>
-        <span id="product" className={styles.alias} />
         <header className={styles.chapterHead}>
-          <p className={styles.eyebrow}>01 / The Product</p>
+          <p className={styles.eyebrow}><span id="product">01 / The Product</span></p>
           <h2 id="workflow-heading">Follow one application.</h2>
           <p className={styles.lead}>Home shows the cue. Grouped Applications shows what needs attention. The opportunity record shows where that cue came from.</p>
         </header>
@@ -128,7 +127,8 @@ export function HireFluxProduct() {
           </figure>
         </div>
         <p className={styles.proofLine}>
-          <a href="#evidence-product">Capture provenance and product contract</a>
+          <a href="#evidence-product">Capture provenance</a>
+          <a href="#proof-meaning">Action rules</a>
           <a href="#investigation">Why Home changed</a>
         </p>
         <div className={styles.handoff}>

@@ -1,6 +1,4 @@
 import { useId, useState } from 'react'
-import { presentationEvidence } from '../../content/hirefluxPresentation'
-import { SourceLink } from './HireFluxVisuals'
 import styles from './HireFluxPresentation.module.css'
 
 const requestPath = [
@@ -30,17 +28,8 @@ function ApplicationFlow() {
         <span className={styles.meta}>← Response</span> The API returns the server-derived action. Zod validates the response shape before React renders it.
       </p>
       <figcaption>
-        This is a logical request and response view. <a href="#layer-detail">Inspect the application boundaries</a>.
+        This is a logical request and response view. <a href="#layer-detail">Inspect the application boundaries</a> or <a href="#evidence-system">compare the deployed system</a>.
       </figcaption>
-      <details className={styles.layerDetail} id="layer-detail">
-        <summary>Routes translate. Services own rules. Repositories isolate storage.</summary>
-        <p>Form state helps construct a request. The backend validates the request, applies business rules, and authorizes owner-scoped access. The repository enforces write conditions against canonical state. Frontend response validation protects the rendering boundary.</p>
-        <p className={styles.proofLine}>
-          <SourceLink href={presentationEvidence.client}>Client response validation</SourceLink>
-          <SourceLink href={presentationEvidence.architecture}>Architecture source</SourceLink>
-          <a href="#evidence-system">Historical system evidence</a>
-        </p>
-      </details>
     </figure>
   )
 }
@@ -84,7 +73,7 @@ const operations = [
   },
   {
     id: 'stale', number: '03', control: 'Stale save', status: 'Conflict', heading: 'B receives HTTP 409',
-    description: 'B’s version is stale. The conditional write is rejected.',
+    description: 'B’s version is stale. The edit is rejected.',
     check: ['Version check', 'Expected v1 ≠ stored v2'],
     stored: 'v2 → v2',
     announcement: 'Condition fails. Version 2 remains stored.',
@@ -157,9 +146,8 @@ export function HireFluxEngineering() {
   return (
     <section className={styles.chapter} id="engineering" aria-labelledby="engineering-heading">
       <div className={styles.page}>
-        <span id="state-correctness" className={styles.alias} />
         <header className={styles.chapterHead}>
-          <p className={styles.eyebrow}>02 / Engineering Correctness</p>
+          <p className={styles.eyebrow}><span id="state-correctness">02 / Engineering Correctness</span></p>
           <h2 id="engineering-heading">Protect the record behind the cue.</h2>
           <p className={styles.lead}>One saved date gives the system two responsibilities. Derive the right action, and protect the record when two edits collide.</p>
         </header>
