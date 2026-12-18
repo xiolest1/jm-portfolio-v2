@@ -1,26 +1,9 @@
-@font-face {
-  font-family: 'HireFlux DM Sans';
-  src: url('../../assets/hireflux/dm-sans.woff2') format('woff2');
-  font-weight: 400 700;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: 'HireFlux IBM Plex Mono';
-  src: url('../../assets/hireflux/ibm-plex-mono.woff2') format('woff2');
-  font-weight: 400;
-  font-display: swap;
-}
-
 /* The shared header and footer retain their markup. These rules apply only on /hireflux. */
 :global(#root) > :global(a[href="#main-content"]):has(+ :global(div) > :global(main) > .caseStudy):not(:focus) {
   clip-path: inset(50%);
 }
 :global(#root) > :global(div):has(> :global(main) > .caseStudy) {
-  --font-sans: 'HireFlux DM Sans', system-ui, sans-serif;
-  --font-mono: 'HireFlux IBM Plex Mono', ui-monospace, Consolas, monospace;
   width: 100%;
-  font-family: var(--font-sans);
 }
 
 :global(#root) > :global(div):has(> :global(main) > .caseStudy) > :is(:global(header), :global(footer)) {
@@ -265,7 +248,7 @@
 .chapter .proofLine { display: flex; flex-wrap: wrap; gap: 0 1.25rem; margin-top: .6rem; }
 .handoff {
   display: grid;
-  grid-template-columns: auto minmax(0, 1fr);
+  grid-template-columns: fit-content(40%) minmax(0, 1fr);
   gap: .55rem 1.2rem;
   margin-top: clamp(1.7rem, 3.55vw, 3rem);
   border-top: 1px solid var(--color-line);

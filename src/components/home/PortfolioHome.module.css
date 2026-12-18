@@ -36,22 +36,20 @@
 .flagshipCopy h2 > span { color: var(--color-accent); }
 .flagshipPurpose { max-width: 30ch; margin: var(--space-2) 0 0; font-size: clamp(1.75rem,2.8vw,2.4rem); font-weight: 500; letter-spacing: -.025em; line-height: 1.2; }
 .projectSummary { margin: 0; color: var(--color-body); font-size: 1.125rem; line-height: 1.6; }
-.projectBoundary { margin: var(--space-3) 0 0; color: var(--color-muted); font-size: .875rem; line-height: 1.5; }
 .engineeringProof { grid-column: 2; align-self: center; }
 .engineeringProof h3 { margin: 0; font-size: 1.375rem; font-weight: 600; line-height: 1.3; letter-spacing: -.015em; }
-.engineeringProof > p:first-of-type { margin: var(--space-2) 0 0; color: var(--color-body); font-size: 1rem; line-height: 1.65; }
-.engineeringDetail { margin-top: var(--space-4); }
-.engineeringDetail h4 { margin: 0; font-size: .9375rem; font-weight: 600; line-height: 1.5; }
 .signalList { list-style: none; padding: 0; margin: var(--space-2) 0 0; color: var(--color-body); }
-.signalList li { position: relative; padding-left: 1rem; font-size: 1rem; line-height: 1.5; }
-.signalList li + li { margin-top: var(--space-1); }
+.signalList li { position: relative; padding-left: 1rem; font-size: 1rem; line-height: 1.5; overflow-wrap: anywhere; }
+.signalList li + li { margin-top: var(--space-2); }
 .signalList li::before { content: '›'; position: absolute; left: 0; color: var(--color-accent); }
 .flagshipLinks { display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-1); margin-top: var(--space-3); }
-.flagshipLinks a { display: inline-flex; align-items: center; gap: .7rem; min-height: 44px; font-size: .9375rem; text-underline-offset: .3em; }
-.caseStudyAction { color: var(--color-accent); font-weight: 600; }
-.flagshipLinks a:last-child { color: var(--color-body); text-decoration-color: var(--color-line); }
-.flagshipLinks a:hover { color: var(--color-focus); }
-.stackLine { margin: var(--space-3) 0 0; color: var(--color-muted); font: .75rem/1.65 var(--font-mono); }
+.flagshipLinks a { display: inline-flex; align-items: center; gap: .5rem; min-height: 44px; max-width: 100%; font-size: var(--type-compact); text-underline-offset: .3em; }
+.caseStudyAction { padding: .65rem 1rem; background: var(--color-accent); color: var(--color-bg); font-weight: 600; border-radius: .25rem; text-decoration: none; }
+.caseStudyAction:hover { background: var(--color-focus); }
+.projectDestinations { display: flex; flex-wrap: wrap; gap: 0 var(--space-4); }
+.projectDestinations a { color: var(--color-body); text-decoration-color: var(--color-line); }
+.projectDestinations a:hover { color: var(--color-focus); }
+.stackLine { margin: var(--space-3) 0 0; color: var(--color-muted); font: .75rem/1.65 var(--font-mono); text-wrap: balance; }
 .supporting { padding-top: var(--home-section-gap); }
 .supportingHeading h2 { margin: var(--space-2) 0 0; font-size: clamp(2rem,3.2vw,2.75rem); line-height: 1.15; letter-spacing: -.03em; font-weight: 600; }
 .supportingHeading h2 span { color: var(--color-accent); }

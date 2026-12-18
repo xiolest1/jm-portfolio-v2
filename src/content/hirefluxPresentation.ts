@@ -1,3 +1,5 @@
+import { hireFlux } from './projects'
+
 export const captureRevision = '8c7ba4588d466ad59753f21782f406013ac10cc9'
 export type ProductImage = {
   wide: readonly [file: string, width: number, height: number]
@@ -8,8 +10,7 @@ export type ProductImage = {
 
 export const productImages = {
   home: {
-    wide: ['home.webp', 1142, 434],
-    narrow: ['home-mobile.webp', 390, 289],
+    ...hireFlux.image,
     alt: 'HireFlux Home. Northwind has an overdue check-back. Evergreen has a review suggestion and Atlas has a candidate-owned next step, both without a date.',
     original: 'home.png',
   },
