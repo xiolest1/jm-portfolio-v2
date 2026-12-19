@@ -322,6 +322,8 @@
 .controlNumber { font: .73rem/1 var(--font-mono); color: var(--color-muted); }
 .compareOptions label:has(input:checked) { border-color: var(--color-accent); color: var(--color-text); background: #2e201f; }
 .compareOptions label:has(input:focus-visible) { outline: 3px solid var(--color-focus); outline-offset: 3px; }
+/* The label ring encloses the radio and text. Keep native focus when :has is unavailable. */
+.compareOptions label:has(input:focus-visible) input { outline: none; }
 .compareSteps { list-style: none; padding: 0; gap: .75rem; }
 .compareStep {
   display: flex;
