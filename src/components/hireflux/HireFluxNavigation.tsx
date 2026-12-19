@@ -125,7 +125,11 @@ export function HireFluxNavigation({ article }: { article: RefObject<HTMLElement
     }
 
     function updateLayout() {
-      invalidate()
+      // ResizeObserver runs after layout. Measure here instead of forcing a
+      // second layout in a pre-paint frame while the first fonts arrive.
+      cancelAnimationFrame(frame)
+      needsMeasurement = true
+      readPosition()
       queueInitialAlignment()
     }
 
@@ -139,14 +143,16 @@ export function HireFluxNavigation({ article }: { article: RefObject<HTMLElement
       stopInitialAlignment()
       alignLocation()
     }, { signal })
-    window.addEventListener('pageshow', updateLayout, { signal })
+    window.addEventListener('pageshow', event => {
+      if (event.persisted) invalidate()
+    }, { signal })
     window.addEventListener('pointerdown', stopInitialAlignment, { passive: true, signal })
     window.addEventListener('wheel', stopInitialAlignment, { passive: true, signal })
     window.addEventListener('keydown', stopInitialAlignment, { signal })
     page.addEventListener('toggle', invalidate, { capture: true, signal })
     page.addEventListener('click', navigate, { signal })
 
-    alignLocation()
+    if (initialHash) alignLocation()
     void document.fonts.ready.then(() => {
       if (!signal.aborted) queueInitialAlignment()
     })
