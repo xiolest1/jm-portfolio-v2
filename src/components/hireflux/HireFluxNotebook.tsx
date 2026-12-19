@@ -59,10 +59,15 @@ export function HireFluxNotebook() {
         <header className={layout.chapterHead}>
           <p className={layout.eyebrow}>Engineering Notebook / Evidence index</p>
           <h2 id="sources-heading">Inspect the work behind each decision.</h2>
-          <p className={layout.lead}>
-            Open a finding to inspect its source, test, release or operating record.{' '}
-            <a className={styles.indexLink} href="#chapter-index">Chapter index</a>
-          </p>
+          <div>
+            <p className={layout.lead}>
+              Open a finding to inspect its source, test, release or operating record.{' '}
+              <a className={styles.indexLink} href="#chapter-index">Chapter index</a>
+            </p>
+            <p className={layout.small}>
+              I used AI tools to assist implementation and reviewed the resulting changes against the project’s requirements.
+            </p>
+          </div>
         </header>
         {caseChapters.map(({ id, label }) => id !== 'sources' && (
           <section key={id} className={styles.group} aria-labelledby={`note-${id}`}>

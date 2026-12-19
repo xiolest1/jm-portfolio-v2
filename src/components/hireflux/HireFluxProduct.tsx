@@ -40,6 +40,9 @@ export function HireFluxOpening() {
             <p className={styles.summary} id="product-purpose">
               Track applications, interviews, and follow-ups. See what’s due and what’s worth a second look.
             </p>
+            <p className={styles.small}>
+              I set HireFlux’s product requirements and engineering priorities, reviewed the implementation against them, and accepted the release and maintenance scope.
+            </p>
             <p className={styles.hosted}><span aria-hidden="true">◆</span> Hosted on AWS</p>
             <div className={styles.actions}>
               <a className={styles.primary} href="#workflow">View walkthrough <span aria-hidden="true">↓</span></a>

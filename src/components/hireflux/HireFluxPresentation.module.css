@@ -74,6 +74,7 @@
 .caseStudy .eyebrow { color: var(--color-accent); }
 .meta { color: var(--technical); }
 .caseStudy .small { color: var(--color-muted); }
+.hero .small, .chapterHead .small { max-width: 62ch; margin-top: .55rem; }
 .caseStudy picture, .caseStudy picture img { display: block; }
 .caseStudy picture img { width: 100%; height: auto; }
 
