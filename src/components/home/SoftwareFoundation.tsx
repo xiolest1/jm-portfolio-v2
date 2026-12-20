@@ -1,4 +1,4 @@
-import { softwareFoundation } from '../content/softwareFoundation'
+import { softwareFoundation } from '../../content/softwareFoundation'
 import { CourseworkExperience } from './CourseworkExperience'
 import { TechnicalGlyph } from './TechnicalGlyph'
 import styles from './SoftwareFoundation.module.css'

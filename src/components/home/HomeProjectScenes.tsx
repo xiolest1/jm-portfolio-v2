@@ -1,15 +1,20 @@
-import { hireFlux } from '../content/projects'
+import { hireFlux } from '../../content/projects'
 import styles from './HomeProjectScenes.module.css'
 
 export function HireFluxProductScene() {
+  const { wide, narrow } = hireFlux.image
+  const media = '/projects/hireflux-case-study/'
   return (
     <figure className={styles.productScene}>
-      <a className={styles.captureLink} href={hireFlux.caseStudy} aria-label="Explore the HireFlux engineering case study">
-        <div className={styles.captureLabel} aria-hidden="true"><span>HireFlux / Action Center</span></div>
-        <img src={hireFlux.image} alt={hireFlux.imageAlt} width="1440" height="900" loading="lazy" decoding="async" />
-        <span className={styles.captureInvitation}>Explore the engineering <span aria-hidden="true">↗</span></span>
+      <a className={styles.captureLink} href={hireFlux.caseStudy + '#workflow'}>
+        <picture>
+          <source media="(max-width: 34rem)" srcSet={media + narrow[0]} width={narrow[1]} height={narrow[2]} />
+          <img src={media + wide[0]} width={wide[1]} height={wide[2]} loading="lazy" decoding="async"
+            alt="HireFlux Action Center showing an overdue September 26 follow-up for Northwind Robotics." />
+        </picture>
+        <span className={styles.captureInvitation}>Follow this application <span aria-hidden="true">→</span></span>
       </a>
-      <figcaption>Actual interface · fictional records · September 29, 2026 capture</figcaption>
+      <figcaption>HireFlux Action Center · Local capture with fictional data</figcaption>
     </figure>
   )
 }

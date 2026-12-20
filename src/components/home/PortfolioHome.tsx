@@ -2,8 +2,8 @@ import { useEffect } from 'react'
 import { ProfessionalJourney } from './ProfessionalJourney'
 import { HireFluxProductScene, LibraryContributionScene, RcControlPath } from './HomeProjectScenes'
 import { useJourneyMotion } from './useJourneyMotion'
-import { hireFlux, libraryProject, rcProject } from '../content/projects'
-import { site } from '../content/site'
+import { hireFlux, libraryProject, rcProject } from '../../content/projects'
+import { site } from '../../content/site'
 import styles from './PortfolioHome.module.css'
 
 function ExternalLink({ href, children }: { href: string; children: string }) {
@@ -58,7 +58,7 @@ export function PortfolioHome() {
     <section className={styles.flagship} id="work" data-home-scene aria-labelledby="hireflux-title">
       <header className={styles.flagshipOpening}>
         <p className={styles.eyebrow}>01 / Flagship project</p>
-          <p className={styles.projectMeta}>Personal project</p>
+        <p className={styles.projectMeta}>{hireFlux.type} · {hireFlux.status}</p>
       </header>
       <div className={styles.flagshipGrid}>
         <div className={styles.flagshipCopy}>
@@ -68,21 +68,20 @@ export function PortfolioHome() {
         <div className={styles.flagshipIntroduction}>
           <p className={styles.projectSummary}>{hireFlux.summary}</p>
           <div className={styles.flagshipLinks}>
-            <a className={styles.caseStudyAction} href={hireFlux.caseStudy}>Explore the engineering case study <span aria-hidden="true">↗</span></a>
-            <ExternalLink href={hireFlux.repository}>View source on GitHub</ExternalLink>
+            <a className={styles.caseStudyAction} href={hireFlux.caseStudy}>Engineering case study <span aria-hidden="true">→</span></a>
+            <div className={styles.projectDestinations}>
+              <ExternalLink href={hireFlux.demo}>Live application</ExternalLink>
+              <ExternalLink href={hireFlux.repository}>GitHub source</ExternalLink>
+            </div>
           </div>
         </div>
         <div className={styles.flagshipVisual}>
           <HireFluxProductScene />
         </div>
         <div className={styles.engineeringProof}>
-          <h3>From tracking to action</h3>
-          <p>Dated follow-ups and interviews stay distinct from review suggestions. Missing information stays visible, so candidates can make the call.</p>
-          <div className={styles.engineeringDetail}>
-            <h4>Engineering behind the workflow</h4>
-            <ul className={styles.signalList}>{hireFlux.signals.map(signal => <li key={signal}>{signal}</li>)}</ul>
-            <p className={styles.stackLine}>{hireFlux.stack.join(' · ')}</p>
-          </div>
+          <h3>Inside the case study</h3>
+          <ul className={styles.signalList}>{hireFlux.signals.map(signal => <li key={signal}>{signal}</li>)}</ul>
+          <p className={styles.stackLine}>{hireFlux.stack.join('\u00a0· ')}</p>
         </div>
       </div>
     </section>

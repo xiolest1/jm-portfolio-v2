@@ -2,12 +2,11 @@
 .captureLink { display: block; overflow: hidden; border: 1px solid var(--home-divider); border-radius: .55rem; color: var(--color-body); background: #17121c; text-decoration: none; transition: border-color 180ms ease; }
 .captureLink:hover, .captureLink:focus-visible { border-color: var(--color-accent); }
 .captureLink:focus-visible { outline: 3px solid var(--color-focus); outline-offset: 5px; }
-.captureLabel { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--space-1) var(--space-3); padding: var(--space-2) var(--space-3); font: .75rem/1.5 var(--font-mono); }
-.captureLabel > span:last-child { color: var(--color-muted); }
+.captureLink picture { display: block; }
 .captureLink img, .libraryProduct img { display: block; width: 100%; height: auto; }
 .captureInvitation { display: flex; justify-content: space-between; gap: var(--space-3); align-items: center; min-height: 44px; padding: var(--space-2) var(--space-3); font-size: .9375rem; }
 .captureInvitation > span { color: var(--color-accent); transition: transform 180ms ease; }
-.captureLink:hover .captureInvitation > span { transform: translate(2px,-2px); }
+.captureLink:hover .captureInvitation > span { transform: translateX(2px); }
 .productScene figcaption, .libraryScene figcaption { margin-top: var(--space-2); color: var(--color-muted); font-size: .8125rem; line-height: 1.5; }
 .libraryProduct { overflow: hidden; border-radius: .4rem; }
 .controlPath { display: flex; flex-wrap: wrap; gap: var(--space-3) 0; list-style: none; padding: 0; margin: var(--space-4) 0; }

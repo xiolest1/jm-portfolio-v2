@@ -1,4 +1,4 @@
-import { certifications, education, experience } from '../content/resume'
+import { certifications, education, experience } from '../../content/resume'
 import { SoftwareFoundation } from './SoftwareFoundation'
 import styles from './ProfessionalFoundation.module.css'
 

@@ -1,0 +1,96 @@
+.chapterHead h2 { max-width: 23ch; }
+
+.identityMap {
+  display: grid;
+  grid-template-columns: minmax(0, 4fr) minmax(3rem, 2fr) minmax(0, 6fr);
+  align-items: center;
+}
+.identityMap figcaption { grid-column: 1 / -1; }
+.entries, .stack, .tight { display: grid; gap: 1rem; }
+.tight { gap: .55rem; }
+
+.entry, .node {
+  padding: 1rem;
+  background: var(--color-surface);
+  border: 1px solid var(--boundary);
+  border-radius: 4px;
+  min-width: 0;
+}
+.entry { border-top: 2px solid var(--technical); }
+.entry strong, .node strong {
+  display: block;
+  margin-top: .35rem;
+  line-height: 1.3;
+}
+.entry p, .node p { margin-top: .4rem; font-size: .9375rem; }
+
+.join { display: block; width: 100%; height: 9rem; color: var(--technical); }
+.join path { fill: none; stroke: currentColor; stroke-width: 2; vector-effect: non-scaling-stroke; }
+.boundaryGroup > p { margin-bottom: .65rem; }
+.ownerBoundary {
+  border: 1px solid var(--boundary);
+  border-inline-start: 3px double var(--technical);
+  background: #1c1621;
+  padding: 1.15rem;
+}
+.ownerBoundary h3, .ownerBoundary p { margin-top: .4rem; }
+
+.split {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  gap: var(--gap);
+}
+.branches { list-style: none; padding: 0; border-top: 1px solid var(--boundary); }
+.branches li { padding-block: .75rem; border-bottom: 1px solid var(--color-line); }
+.branches li p { margin-top: .25rem; }
+
+.retryFrame {
+  padding: clamp(1rem, 2.6vw, 2rem);
+  border: 1px solid var(--color-line);
+  background: var(--figure);
+}
+.retryFlow { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.retryFlow li:nth-child(2)::after { display: block; }
+.note {
+  border-inline-start: 2px solid var(--boundary);
+  padding: .2rem 0 .2rem .85rem;
+}
+.retryFrame .note, .topology .note { margin-top: 1rem; }
+
+.topology {
+  padding: clamp(.8rem, 2vw, 1.5rem);
+  border: 1px dashed var(--boundary);
+  background: var(--figure);
+}
+.servicePaths {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr) minmax(0, 1fr);
+  gap: .75rem;
+  list-style: none;
+  padding: 0;
+}
+.topology .servicePaths { margin-top: 1rem; }
+.environments { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .75rem var(--gap); }
+.topology .environments { margin-top: .9rem; }
+.environments div { border-top: 1px dashed var(--boundary); padding-top: .5rem; }
+.environments dt { color: var(--technical); font-weight: 650; }
+.environments dd { margin-top: .25rem; font-size: .9375rem; }
+
+@media (max-width: 56rem) {
+  .identityMap, .split { grid-template-columns: minmax(0, 1fr); }
+  .identityMap { gap: 1rem; }
+  .identityMap figcaption { margin-top: 0; }
+  .join { display: none; }
+}
+
+@media (max-width: 47rem) {
+  .servicePaths { grid-template-columns: minmax(0, 1fr); }
+  .retryFrame .retryFlow { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
+@media (max-width: 34rem) {
+  .retryFrame { padding: .8rem; }
+  .retryFrame .retryFlow, .environments { grid-template-columns: minmax(0, 1fr); }
+  .entry, .node { padding: .75rem; }
+}

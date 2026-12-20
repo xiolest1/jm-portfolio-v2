@@ -2,18 +2,18 @@ export const hireFlux = {
   id: 'project-hireflux',
   title: 'HireFlux',
   type: 'Personal project',
-  status: 'Deployed on AWS',
+  status: 'Hosted on AWS',
   summary:
-    'A job-search workspace for candidates to organize applications, plan follow-ups, prepare for interviews, and see what needs attention next.',
-  image: '/projects/hireflux-home-light.png',
-  imageAlt:
-    'Light-mode HireFlux Action Center in a fictional demo, with recorded commitments separated from a stage-age suggestion.',
+    'HireFlux tracks job applications and interviews. It keeps scheduled follow-ups separate from suggestions to review an application.',
+  image: {
+    wide: ['home.webp', 1142, 434],
+    narrow: ['home-mobile.webp', 390, 289],
+  } as const,
   stack: ['React', 'TypeScript', 'FastAPI', 'DynamoDB', 'AWS CDK'],
   signals: [
-    'Server-derived actions with explicit uncertainty',
-    'Owner-scoped data access',
-    'Concurrency handling and idempotency',
-    'Validation and automated tests',
+    'Conditional writes keep a stale edit from overwriting a newer follow-up.',
+    'The server uses verified identity to keep demo and personal workspaces separate.',
+    'A missing AWS permission blocked demo creation. The fix allowed a specific counter update within the transaction.',
   ],
   repository: 'https://github.com/xiolest1/HireFlux',
   demo: 'https://main.d2hpzyxyrru919.amplifyapp.com',
